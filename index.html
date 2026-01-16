@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matheus Silva</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            padding-top: 80px;
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .navbar-menu {
+            .navbar-item {
+            transition: all 0.3s ease;
+            }
+
+            .navbar-item:hover {
+            color: #336c83 !important;
+            box-shadow: inset 0 -3px 0 #4a8ba3;
+            }
+        }
+        
+
+        [id] {
+            scroll-margin-top: 80px;
+        }
+        
+        .hero-section, 
+        .technologies-section {
+            background: linear-gradient(150deg, #86adbd 0%, #4487a1 100%);
+            color: white;
+            padding: 6rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+            height: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .feature-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #4a8ba3;
+            margin-bottom: 3rem;
+        }
+
+        blockquote {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #4a8ba3;
+            margin-bottom: 3rem;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+            text-align: center;
+        }
+
+        .profile-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            border: 4px solid #4a8ba3;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .service-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+            border-left: none;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(51, 108, 131, 0.15);
+        }
+
+        .service-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .service-item-image {
+            width: calc(100% + 3rem);
+            margin-bottom: 1rem;
+            border-radius: 8px 8px 0 0;
+            object-fit: cover;
+        }
+
+        .service-item p {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Filter Styles */
+        .filter-input {
+            display: none;
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1.5rem 0 2rem 0;
+        }
+
+        .filter-tag {
+            background: #e2e8f0;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-weight: 500;
+        }
+
+        .filter-tag:hover {
+            background: #cbd5e1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Active filter state */
+        #filter-all:checked ~ .filter-tags label[for="filter-all"],
+        #filter-aws:checked ~ .filter-tags label[for="filter-aws"],
+        #filter-azure:checked ~ .filter-tags label[for="filter-azure"],
+        #filter-gcp:checked ~ .filter-tags label[for="filter-gcp"],
+        #filter-jenkins:checked ~ .filter-tags label[for="filter-jenkins"],
+        #filter-gitlab:checked ~ .filter-tags label[for="filter-gitlab"],
+        #filter-github-actions:checked ~ .filter-tags label[for="filter-github-actions"],
+        #filter-eks:checked ~ .filter-tags label[for="filter-eks"],
+        #filter-aks:checked ~ .filter-tags label[for="filter-aks"],
+        #filter-gke:checked ~ .filter-tags label[for="filter-gke"],
+        #filter-rds:checked ~ .filter-tags label[for="filter-rds"],
+        #filter-dynamodb:checked ~ .filter-tags label[for="filter-dynamodb"],
+        #filter-mongodb:checked ~ .filter-tags label[for="filter-mongodb"],
+        #filter-microservices:checked ~ .filter-tags label[for="filter-microservices"],
+        #filter-serverless:checked ~ .filter-tags label[for="filter-serverless"],
+        #filter-event-driven:checked ~ .filter-tags label[for="filter-event-driven"],
+        #filter-cloudwatch:checked ~ .filter-tags label[for="filter-cloudwatch"],
+        #filter-datadog:checked ~ .filter-tags label[for="filter-datadog"],
+        #filter-prometheus:checked ~ .filter-tags label[for="filter-prometheus"],
+        #filter-backup:checked ~ .filter-tags label[for="filter-backup"],
+        #filter-replication:checked ~ .filter-tags label[for="filter-replication"],
+        #filter-failover:checked ~ .filter-tags label[for="filter-failover"],
+        #filter-workshop:checked ~ .filter-tags label[for="filter-workshop"],
+        #filter-mentoria:checked ~ .filter-tags label[for="filter-mentoria"],
+        #filter-certificacao:checked ~ .filter-tags label[for="filter-certificacao"],
+        #filter-finops:checked ~ .filter-tags label[for="filter-finops"],
+        #filter-cost-explorer:checked ~ .filter-tags label[for="filter-cost-explorer"],
+        #filter-reserved-instances:checked ~ .filter-tags label[for="filter-reserved-instances"] {
+            background: #336c83;
+            color: white;
+            border-color: #336c83;
+        }
+
+        /* Hide all items by default when a filter is active */
+        #filter-aws:checked ~ .service-grid .service-item,
+        #filter-azure:checked ~ .service-grid .service-item,
+        #filter-gcp:checked ~ .service-grid .service-item,
+        #filter-jenkins:checked ~ .service-grid .service-item,
+        #filter-gitlab:checked ~ .service-grid .service-item,
+        #filter-github-actions:checked ~ .service-grid .service-item,
+        #filter-eks:checked ~ .service-grid .service-item,
+        #filter-aks:checked ~ .service-grid .service-item,
+        #filter-gke:checked ~ .service-grid .service-item,
+        #filter-rds:checked ~ .service-grid .service-item,
+        #filter-dynamodb:checked ~ .service-grid .service-item,
+        #filter-mongodb:checked ~ .service-grid .service-item,
+        #filter-microservices:checked ~ .service-grid .service-item,
+        #filter-serverless:checked ~ .service-grid .service-item,
+        #filter-event-driven:checked ~ .service-grid .service-item,
+        #filter-cloudwatch:checked ~ .service-grid .service-item,
+        #filter-datadog:checked ~ .service-grid .service-item,
+        #filter-prometheus:checked ~ .service-grid .service-item,
+        #filter-backup:checked ~ .service-grid .service-item,
+        #filter-replication:checked ~ .service-grid .service-item,
+        #filter-failover:checked ~ .service-grid .service-item,
+        #filter-workshop:checked ~ .service-grid .service-item,
+        #filter-mentoria:checked ~ .service-grid .service-item,
+        #filter-certificacao:checked ~ .service-grid .service-item,
+        #filter-finops:checked ~ .service-grid .service-item,
+        #filter-cost-explorer:checked ~ .service-grid .service-item,
+        #filter-reserved-instances:checked ~ .service-grid .service-item {
+            display: none;
+        }
+
+        /* Show matching items */
+        #filter-aws:checked ~ .service-grid .service-item[data-tags*="AWS"],
+        #filter-azure:checked ~ .service-grid .service-item[data-tags*="Azure"],
+        #filter-gcp:checked ~ .service-grid .service-item[data-tags*="GCP"],
+        #filter-jenkins:checked ~ .service-grid .service-item[data-tags*="Jenkins"],
+        #filter-gitlab:checked ~ .service-grid .service-item[data-tags*="GitLab CI"],
+        #filter-github-actions:checked ~ .service-grid .service-item[data-tags*="GitHub Actions"],
+        #filter-eks:checked ~ .service-grid .service-item[data-tags*="EKS"],
+        #filter-aks:checked ~ .service-grid .service-item[data-tags*="AKS"],
+        #filter-gke:checked ~ .service-grid .service-item[data-tags*="GKE"],
+        #filter-rds:checked ~ .service-grid .service-item[data-tags*="RDS"],
+        #filter-dynamodb:checked ~ .service-grid .service-item[data-tags*="DynamoDB"],
+        #filter-mongodb:checked ~ .service-grid .service-item[data-tags*="MongoDB"],
+        #filter-microservices:checked ~ .service-grid .service-item[data-tags*="Microserviços"],
+        #filter-serverless:checked ~ .service-grid .service-item[data-tags*="Serverless"],
+        #filter-event-driven:checked ~ .service-grid .service-item[data-tags*="Event-Driven"],
+        #filter-cloudwatch:checked ~ .service-grid .service-item[data-tags*="CloudWatch"],
+        #filter-datadog:checked ~ .service-grid .service-item[data-tags*="Datadog"],
+        #filter-prometheus:checked ~ .service-grid .service-item[data-tags*="Prometheus"],
+        #filter-backup:checked ~ .service-grid .service-item[data-tags*="Backup"],
+        #filter-replication:checked ~ .service-grid .service-item[data-tags*="Replicação"],
+        #filter-failover:checked ~ .service-grid .service-item[data-tags*="Failover"],
+        #filter-workshop:checked ~ .service-grid .service-item[data-tags*="Workshop"],
+        #filter-mentoria:checked ~ .service-grid .service-item[data-tags*="Mentoria"],
+        #filter-certificacao:checked ~ .service-grid .service-item[data-tags*="Certificação"],
+        #filter-finops:checked ~ .service-grid .service-item[data-tags*="FinOps"],
+        #filter-cost-explorer:checked ~ .service-grid .service-item[data-tags*="Cost Explorer"],
+        #filter-reserved-instances:checked ~ .service-grid .service-item[data-tags*="Reserved Instances"] {
+            display: grid;
+        }
+
+        .service-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: auto;
+        }
+
+        .service-btn {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            border: 2px solid #336c83;
+            color: #336c83;
+            background: white;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-btn:first-child {
+            background: #336c83;
+            color: white;
+            border-color: #336c83;
+        }
+
+        .service-btn:first-child:hover {
+            background: #2a5569;
+            border-color: #2a5569;
+        }
+
+        .service-btn:last-child {
+            border-color: #10b981;
+            color: #10b981;
+        }
+
+        .service-btn:last-child:hover {
+            background: #10b981;
+            color: white;
+        }
+
+        .service-tag {
+            background: #e2e8f0;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+
+
+        .cert-card-container {
+            justify-content: center;
+        }
+
+        .cert-card-container .column {
+            flex-basis: auto;
+            flex-grow: 0;
+        }
+
+        .cert-card {
+            background: white;
+            border-radius: 12px;
+            padding: 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            max-width: 250px;
+            margin: 0 auto;
+        }
+
+        .cert-card-image {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .cert-card-content {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cert-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-card p {
+            flex: 1;
+        }
+
+        .cert-btn-magnifier {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #d1d5db;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            z-index: 10;
+        }
+
+        .cert-card:hover .cert-btn-magnifier {
+            opacity: 1;
+        }
+
+        .columns.is-multiline .column.is-4 {
+            flex-basis: auto;
+            flex-grow: 0;
+            padding: 0.75rem;
+        }
+
+        .cert-btn-magnifier:hover {
+            background: #9ca3af;
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .award-card {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #4a8ba3 0%, #2a5569 100%);
+            color: white;
+            padding: 4rem 1.5rem;
+            text-align: center;
+            border-radius: 12px;
+            margin: 3rem 0;
+        }
+
+        .btn-primary {
+            background: #336c83;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #2a5569;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(51, 108, 131, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #336c83;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            border: 2px solid #336c83;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #336c83;
+            color: white;
+        }
+
+        footer {
+            background: #1d3f4d;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .partner-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+            opacity: 0.7;
+            font-size: 3rem;
+        }
+
+        .partner-logos > div {
+            flex: 1 1 calc(20% - 3rem);
+            text-align: center;
+        }
+
+        .partner-logos p {
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="#">
+                    <i class="fas fa-terminal" style="font-size: 1.5rem; color: #336c83; margin-right: 0.5rem;"></i>
+                    <strong style="color: #2c3e50;">Matheus Silva</strong>
+                </a>
+            </div>
+            <div class="navbar-menu">
+                <div class="navbar-end">
+                    <a class="navbar-item" href="#inicio">Início</a>
+                    <a class="navbar-item" href="#sobre">Sobre</a>
+                    <a class="navbar-item" href="#projetos">Projetos</a>
+                    <a class="navbar-item" href="#contato">Contato</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="inicio">
+        <div class="container">
+            <p style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem;">Olá, eu sou </p>
+            <h1 style="font-size: 4rem;">Matheus Silva</h1>
+            <p class="subtitle" style="color: white;">Analista DevOps</p>
+
+            <!-- Features Section -->
+            <section class="section">
+                <div class="container">
+                    <div class="columns">
+                        <div class="column is-4">
+                            <div class="feature-card">
+                                <div class="icon">
+                                    <i class="fa-solid fa-user" style="color: #336c83;"></i>
+                                </div>
+                                <h3 class="title is-5">Sobre mim</h3>
+                                <p style="color: #475569;">Engenheiro entusiasta da cultura DevOps, movido pelo desafio de converter processos manuais em fluxos automatizados e ágeis.</p>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="feature-card">
+                                <div class="icon">
+                                    <i class="fas fa-code" style="color: #336c83;"></i>
+                                </div>
+                                <h3 class="title is-5">O que eu faço</h3>
+                                <p style="color: #475569;">Aplico o meu conhecimento em ferramentas modernas para construir pipelines de CI/CD resilientes e gerenciar infraestruturas escaláveis.</p>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="feature-card">
+                                <div class="icon">
+                                    <i class="fa-brands fa-linux" style="color: #336c83;"></i>
+                                </div>
+                                <h3 class="title is-5">Minha paixão</h3>
+                                <p style="color: #475569;">Passei os últimos 10 anos explorando distribuições Linux, o que me proporcionou uma base sólida em ambientes de linha de comando.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div style="margin-top: 2rem;">
+                <button class="btn-primary" style="margin-right: 1rem;">
+                    <i class="fa-solid fa-download"></i> Baixar Currículo</button>
+                <a href="#contato">
+                    <button class="btn-secondary">Contato</button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Meet Your Partner Section -->
+    <section class="section" id="sobre" style="background: white; padding: 4rem 1.5rem;">
+        <div class="container">
+            <h2 class="section-title">Em que eu tenho trabalhado</h2>
+            <div class="columns is-vcentered">
+                <div class="column is-4">
+                    <div class="profile-card">
+                        <img src="/assets/foto_perfil_512.jpg" alt="Profile">
+                        <h3 class="title is-4">Matheus Silva</h3>
+                        <p class="subtitle is-6">Analista DevOps</p>
+                        <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                            <a href="https://www.linkedin.com/in/matheusedasilva/">
+                                <i class="fab fa-linkedin" style="color: #336c83; font-size: 1.5rem;"></i>
+                            </a>
+                            <a href="https://github.com/matheusesilva">
+                                <i class="fab fa-github" style="color: #336c83; font-size: 1.5rem;"></i>
+                            </a>
+                            <a href="https://www.instagram.com/vai_matheus/">
+                                <i class="fab fa-instagram" style="color: #336c83; font-size: 1.5rem;"></i>
+                            </a>
+                            </div>
+                    </div>
+                </div>
+                <div class="column is-8">
+                    <div style="background: white; padding:  2rem; border-radius: 12px;">
+                        <p style="line-height: 1.8; color: #475569; margin-bottom: 1rem;">
+                            Durante a minha transição de carreira tenho focado na construção de infraestruturas escaláveis utilizando Docker, Kubernetes e Terraform. Aplico o conceito de Infraestrutura como Código (IaC) para garantir que ambientes Cloud Nativa sejam versionáveis, seguros e facilmente reproduzíveis.
+                        </p>
+                        <p style="line-height: 1.8; color: #475569; margin-bottom: 1rem;">
+                            Minhas atividades centram-se na automação de pipelines CI/CD. Utilizo minha experiência em monitoramento para implementar observabilidade e métricas de SRE usando Grafana e Prometheus, garantindo alta performance e controle financeiro (FinOps) sobre os recursos utilizados.
+                        </p>
+                        <p style="line-height: 1.8; color: #475569; margin-bottom: 1rem;">
+                            Estou aberto a novas oportunidades que me permitam aplicar e expandir minhas habilidades em DevOps e Cloud Computing.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <blockquote class="is-italic">
+                    "Automação não substitui pessoas, mas potencializa talentos"<span class="has-text-weight-light"> - Matheus Silva</span>
+            </blockquote>
+
+            <div class="columns is-centered" style="margin-top: 2rem;">
+                <div class="column is-4">
+                    <div class="feature-card has-text-centered">
+                        <i class="fas fa-rocket" style="color: #336c83; font-size: 2rem;"></i>
+                        <h4 style="margin-top: 1rem; font-weight: 600;">Deploy Rápido</h4>
+                    </div>
+                </div>
+                <div class="column is-4">
+                    <div class="feature-card has-text-centered">
+                        <i class="fas fa-chart-line" style="color: #336c83; font-size: 2rem;"></i>
+                        <h4 style="margin-top: 1rem; font-weight: 600;">Escalabilidade</h4>
+                    </div>
+                </div>
+                <div class="column is-4">
+                    <div class="feature-card has-text-centered">
+                        <i class="fas fa-lock" style="color: #336c83; font-size: 2rem;"></i>
+                        <h4 style="margin-top: 1rem; font-weight: 600;">Segurança</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid Section -->
+    <section class="section" id="projetos">
+        <div class="container">
+            <h2 class="section-title">Meus Projetos</h2>
+            <p class="section-subtitle">Soluções completas para sua jornada DevOps</p>
+            
+            <!-- Filter Tags -->
+            <input type="radio" id="filter-all" name="project-filter" class="filter-input" checked>
+            <input type="radio" id="filter-aws" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-azure" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-gcp" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-jenkins" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-gitlab" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-github-actions" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-eks" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-aks" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-gke" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-rds" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-dynamodb" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-mongodb" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-microservices" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-serverless" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-event-driven" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-cloudwatch" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-datadog" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-prometheus" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-backup" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-replication" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-failover" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-workshop" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-mentoria" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-certificacao" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-finops" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-cost-explorer" name="project-filter" class="filter-input">
+            <input type="radio" id="filter-reserved-instances" name="project-filter" class="filter-input">
+            
+            <div class="filter-tags">
+                <label for="filter-all" class="filter-tag">Todos</label>
+                <label for="filter-aws" class="filter-tag" data-tag="AWS">AWS</label>
+                <label for="filter-azure" class="filter-tag" data-tag="Azure">Azure</label>
+                <label for="filter-gcp" class="filter-tag" data-tag="GCP">GCP</label>
+                <label for="filter-jenkins" class="filter-tag" data-tag="Jenkins">Jenkins</label>
+                <label for="filter-gitlab" class="filter-tag" data-tag="GitLab CI">GitLab CI</label>
+                <label for="filter-github-actions" class="filter-tag" data-tag="GitHub Actions">GitHub Actions</label>
+                <label for="filter-eks" class="filter-tag" data-tag="EKS">EKS</label>
+                <label for="filter-aks" class="filter-tag" data-tag="AKS">AKS</label>
+                <label for="filter-gke" class="filter-tag" data-tag="GKE">GKE</label>
+                <label for="filter-rds" class="filter-tag" data-tag="RDS">RDS</label>
+                <label for="filter-dynamodb" class="filter-tag" data-tag="DynamoDB">DynamoDB</label>
+                <label for="filter-mongodb" class="filter-tag" data-tag="MongoDB">MongoDB</label>
+                <label for="filter-microservices" class="filter-tag" data-tag="Microserviços">Microserviços</label>
+                <label for="filter-serverless" class="filter-tag" data-tag="Serverless">Serverless</label>
+                <label for="filter-event-driven" class="filter-tag" data-tag="Event-Driven">Event-Driven</label>
+                <label for="filter-cloudwatch" class="filter-tag" data-tag="CloudWatch">CloudWatch</label>
+                <label for="filter-datadog" class="filter-tag" data-tag="Datadog">Datadog</label>
+                <label for="filter-prometheus" class="filter-tag" data-tag="Prometheus">Prometheus</label>
+                <label for="filter-backup" class="filter-tag" data-tag="Backup">Backup</label>
+                <label for="filter-replication" class="filter-tag" data-tag="Replicação">Replicação</label>
+                <label for="filter-failover" class="filter-tag" data-tag="Failover">Failover</label>
+                <label for="filter-workshop" class="filter-tag" data-tag="Workshop">Workshop</label>
+                <label for="filter-mentoria" class="filter-tag" data-tag="Mentoria">Mentoria</label>
+                <label for="filter-certificacao" class="filter-tag" data-tag="Certificação">Certificação</label>
+                <label for="filter-finops" class="filter-tag" data-tag="FinOps">FinOps</label>
+                <label for="filter-cost-explorer" class="filter-tag" data-tag="Cost Explorer">Cost Explorer</label>
+                <label for="filter-reserved-instances" class="filter-tag" data-tag="Reserved Instances">Reserved Instances</label>
+            </div>
+            
+            <div class="service-grid">
+                <div class="service-item orange" data-tags="AWS Azure GCP">
+                    <h3><i class="fas fa-cloud"></i> Migração para Cloud</h3>
+                    <img class="service-item-image" src="https://placehold.co/854x480" alt="Migração para Cloud">
+                    <p>Migramos sua infraestrutura on-premise para a nuvem com segurança e eficiência.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">AWS</span>
+                        <span class="service-tag">Azure</span>
+                        <span class="service-tag">GCP</span>
+                    </div>
+                    <div class="service-actions">
+                        <a href="#" class="service-btn"><i class="fab fa-github" style="margin-right: 0.5rem;"></i> GitHub</a>
+                        <a href="#" class="service-btn"><i class="fas fa-link" style="margin-right: 0.5rem;"></i> Ver Live</a>
+                    </div>
+                </div>
+
+                <div class="service-item blue" data-tags="Jenkins GitLab CI GitHub Actions">
+                    <h3><i class="fas fa-cogs"></i> Automação DevOps</h3>
+                    <img class="service-item-image" src="https://placehold.co/854x480" alt="Automação DevOps">
+                    <p>Implementamos pipelines CI/CD e automação completa de processos.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">Jenkins</span>
+                        <span class="service-tag">GitLab CI</span>
+                        <span class="service-tag">GitHub Actions</span>
+                    </div>
+                    <div class="service-actions">
+                        <a href="#" class="service-btn"><i class="fab fa-github" style="margin-right: 0.5rem;"></i> GitHub</a>
+                        <a href="#" class="service-btn"><i class="fas fa-link" style="margin-right: 0.5rem;"></i> Ver Live</a>
+                    </div>
+                </div>
+
+                <div class="service-item green" data-tags="EKS AKS GKE">
+                    <h3><i class="fas fa-cubes"></i> Kubernetes</h3>
+                    <img class="service-item-image" src="https://placehold.co/854x480" alt="Kubernetes">
+                    <p>Orquestração de containers e gerenciamento de aplicações em escala.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">EKS</span>
+                        <span class="service-tag">AKS</span>
+                        <span class="service-tag">GKE</span>
+                    </div>
+                    <div class="service-actions">
+                        <a href="#" class="service-btn"><i class="fab fa-github" style="margin-right: 0.5rem;"></i> GitHub</a>
+                        <a href="#" class="service-btn"><i class="fas fa-link" style="margin-right: 0.5rem;"></i> Ver Live</a>
+                    </div>
+                </div>
+
+                <div class="service-item purple" data-tags="RDS DynamoDB MongoDB">
+                    <h3><i class="fas fa-database"></i> Banco de Dados</h3>
+                    <img class="service-item-image" src="https://placehold.co/854x480" alt="Banco de Dados">
+                    <p>Gerenciamento e otimização de bancos de dados relacionais e NoSQL.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">RDS</span>
+                        <span class="service-tag">DynamoDB</span>
+                        <span class="service-tag">MongoDB</span>
+                    </div>
+                    <div class="service-actions">
+                        <a href="#" class="service-btn"><i class="fab fa-github" style="margin-right: 0.5rem;"></i> GitHub</a>
+                        <a href="#" class="service-btn"><i class="fas fa-link" style="margin-right: 0.5rem;"></i> Ver Live</a>
+                    </div>
+                </div>
+
+                <div class="service-item teal" data-tags="Microserviços Serverless Event-Driven">
+                    <h3><i class="fas fa-network-wired"></i> Arquitetura Cloud</h3>
+                    <img class="service-item-image" src="https://placehold.co/854x480" alt="Arquitetura Cloud">
+                    <p>Design e implementação de arquiteturas cloud-native resilientes.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">Microserviços</span>
+                        <span class="service-tag">Serverless</span>
+                        <span class="service-tag">Event-Driven</span>
+                    </div>
+                    <div class="service-actions">
+                        <a href="#" class="service-btn"><i class="fab fa-github" style="margin-right: 0.5rem;"></i> GitHub</a>
+                        <a href="#" class="service-btn"><i class="fas fa-link" style="margin-right: 0.5rem;"></i> Ver Live</a>
+                    </div>
+                </div>
+
+                <div class="service-item yellow" data-tags="CloudWatch Datadog Prometheus">
+                    <h3><i class="fas fa-chart-bar"></i> Monitoramento</h3>
+                    <img class="service-item-image" src="https://placehold.co/854x480" alt="Monitoramento">
+                    <p>Implementação de observabilidade completa para suas aplicações.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">CloudWatch</span>
+                        <span class="service-tag">Datadog</span>
+                        <span class="service-tag">Prometheus</span>
+                    </div>
+                    <div class="service-actions">
+                        <a href="#" class="service-btn"><i class="fab fa-github" style="margin-right: 0.5rem;"></i> GitHub</a>
+                        <a href="#" class="service-btn"><i class="fas fa-link" style="margin-right: 0.5rem;"></i> Ver Live</a>
+                    </div>
+                </div>
+
+                <div class="service-item red" data-tags="Backup Replicação Failover">
+                    <h3><i class="fas fa-fire"></i> Disaster Recovery</h3>
+                    <img class="service-item-image" src="https://placehold.co/854x480" alt="Disaster Recovery">
+                    <p>Estratégias de backup e recuperação de desastres para seu negócio.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">Backup</span>
+                        <span class="service-tag">Replicação</span>
+                        <span class="service-tag">Failover</span>
+                    </div>
+                    <div class="service-actions">
+                        <a href="#" class="service-btn"><i class="fab fa-github" style="margin-right: 0.5rem;"></i> GitHub</a>
+                        <a href="#" class="service-btn"><i class="fas fa-link" style="margin-right: 0.5rem;"></i> Ver Live</a>
+                    </div>
+                </div>
+
+                <div class="service-item indigo" data-tags="Workshop Mentoria Certificação">
+                    <h3><i class="fas fa-graduation-cap"></i> Treinamento</h3>
+                    <img class="service-item-image" src="https://placehold.co/854x480" alt="Treinamento">
+                    <p>Capacitação de equipes em tecnologias cloud e práticas DevOps.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">Workshop</span>
+                        <span class="service-tag">Mentoria</span>
+                        <span class="service-tag">Certificação</span>
+                    </div>
+                    <div class="service-actions">
+                        <a href="#" class="service-btn"><i class="fab fa-github" style="margin-right: 0.5rem;"></i> GitHub</a>
+                        <a href="#" class="service-btn"><i class="fas fa-link" style="margin-right: 0.5rem;"></i> Ver Live</a>
+                    </div>
+                </div>
+
+                <div class="service-item pink" data-tags="FinOps Cost Explorer Reserved Instances">
+                    <h3><i class="fas fa-dollar-sign"></i> Otimização de Custos</h3>
+                    <img class="service-item-image" src="https://placehold.co/854x480" alt="Otimização de Custos">
+                    <p>Análise e redução de custos em sua infraestrutura cloud.</p>
+                    <div class="service-tags">
+                        <span class="service-tag">FinOps</span>
+                        <span class="service-tag">Cost Explorer</span>
+                        <span class="service-tag">Reserved Instances</span>
+                    </div>
+                    <div class="service-actions">
+                        <a href="#" class="service-btn"><i class="fab fa-github" style="margin-right: 0.5rem;"></i> GitHub</a>
+                        <a href="#" class="service-btn"><i class="fas fa-link" style="margin-right: 0.5rem;"></i> Ver Live</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Building the Future Section -->
+    <section class="technologies-section" style="padding: 4rem 1.5rem;">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Tecnologias</h2>
+            <p class="section-subtitle" style="color: white;">Tecnologias que tenho utilizado nos meus projetos e casos de estudo</p>
+            
+            <div class="partner-logos">
+                <div>
+                    <i class="fab fa-aws"></i>
+                    <p>AWS</p>
+                </div>
+                <div>
+                    <i class="fab fa-docker"></i>
+                    <p>Docker</p>
+                </div>
+                <div>
+                    <i class="devicon-kubernetes-plain"></i>
+                    <p>Kubernetes</p>
+                </div>
+                <div>
+                    <i class="fab fa-python"></i>
+                    <p>Python</p>
+                </div>
+                <div>
+                    <i class="fab fa-jenkins"></i>
+                    <p>Jenkins</p>
+                </div>
+                <div>
+                    <i class="devicon-linux-plain"></i>
+                    <p>Linux</p>
+                </div>
+                <div>
+                    <i class="devicon-ansible-plain"></i>
+                    <p>Ansible</p>
+                </div>
+                <div>
+                    <i class="devicon-terraform-plain"></i>
+                    <p>Terraform</p>
+                </div>
+                <div>
+                    <i class="devicon-grafana-plain"></i>
+                    <p>Grafana</p>
+                </div>
+                <div>
+                    <i class="devicon-prometheus-plain"></i>
+                    <p>Prometheus</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Licenses and Certifications -->
+    <section class="section" style="background: white; padding: 4rem 1.5rem;">
+        <div class="container">
+            <h2 class="section-title">Certificações e Cursos</h2>
+            <p class="section-subtitle">Venho desenvolvendo minhas habilidades em tecnologias de infraestrutura e automação e essas são minhas certificações, cursos e badges que conquistei.</p>
+            <div class="columns is-multiline cert-card-container">
+                <div class="column">
+                    <div class="cert-card">
+                        <img class="cert-card-image" src="https://placehold.co/480x480" alt="AWS Solutions Architect">
+                        <div class="cert-card-content">
+                            <h3 class="title is-5">AWS Solutions Architect</h3>
+                            <p>Professional Level</p>
+                        </div>
+                        <button class="cert-btn-magnifier"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="cert-card">
+                        <img class="cert-card-image" src="https://placehold.co/480x480" alt="AWS DevOps Engineer">
+                        <div class="cert-card-content">
+                            <h3 class="title is-5">AWS DevOps Engineer</h3>
+                            <p>Professional Level</p>
+                        </div>
+                        <button class="cert-btn-magnifier"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="cert-card">
+                        <img class="cert-card-image" src="https://placehold.co/480x480" alt="Kubernetes Administrator">
+                        <div class="cert-card-content">
+                            <h3 class="title is-5">Kubernetes Administrator</h3>
+                            <p>CKA Certified</p>
+                        </div>
+                        <button class="cert-btn-magnifier"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="cert-card">
+                        <img class="cert-card-image" src="https://placehold.co/480x480" alt="Docker Certified">
+                        <div class="cert-card-content">
+                            <h3 class="title is-5">Docker Certified</h3>
+                            <p>Associate Level</p>
+                        </div>
+                        <button class="cert-btn-magnifier"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="cert-card">
+                        <img class="cert-card-image" src="https://placehold.co/480x480" alt="AWS Security">
+                        <div class="cert-card-content">
+                            <h3 class="title is-5">AWS Security</h3>
+                            <p>Specialty Certification</p>
+                        </div>
+                        <button class="cert-btn-magnifier"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="cert-card">
+                        <img class="cert-card-image" src="https://placehold.co/480x480" alt="Terraform Associate">
+                        <div class="cert-card-content">
+                            <h3 class="title is-5">Terraform Associate</h3>
+                            <p>HashiCorp Certified</p>
+                        </div>
+                        <button class="cert-btn-magnifier"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Foundation -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Formação Acadêmica</h2>
+            <p class="section-subtitle">Sou formado em Engenharia Elétrica, mas decidi me especializar em Engenharia de Software e DevOps.</p>
+            <div class="columns is-centered">
+                <div class="column is-8">
+                    <div class="feature-card">
+                        <div class="is-flex">
+                            <i class="fas fa-gears is-align-self-center px-5" style="color: #336c83; font-size: 3rem;"></i>
+                            <div class="is-align-self-center">
+                                <h3 class="title is-4">Especialização em Devops & Cloud Platform Engineering</h3>
+                                <p class="subtitle is-6">PUC Minas - Em andamento</p>
+                            </div>
+                        </div>
+                        
+                        <p style="color: #64748b; margin-top: 1rem;">
+                            Especialização em Engenharia de Plataforma e DevOps, abrangendo CI/CD, IaC, Docker e Kubernetes. Formação focada em arquiteturas Cloud Nativa/Serverless e práticas avançadas de SRE, DevSecOps, FinOps e monitoramento para alta performance e eficiência operacional.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="columns is-centered">
+                <div class="column is-8">
+                    <div class="feature-card">
+                        <div class="is-flex">
+                            <i class="fas fa-code is-align-self-center px-5" style="color: #336c83; font-size: 3rem;"></i>
+                            <div class="is-align-self-center">
+                                <h3 class="title is-4">MBA em Engenharia de Software</h3>
+                                <p class="subtitle is-6">Universidade de São Paulo - 2025</p>
+                            </div>
+                        </div>
+                        <p style="color: #64748b; margin-top: 1rem;">
+                            Desenvolvimento Full Stack e Cloud Computing, com foco em Clean Architecture, Microsserviços e Design Patterns. Especialização prática em cultura DevOps, métodos ágeis, segurança, observabilidade e gestão de tecnologias modernas como APIs, mensageria e Blockchain.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="columns is-centered">
+                <div class="column is-8">
+                    <div class="feature-card">
+                        <div class="is-flex">
+                            <i class="fa-solid fa-bolt is-align-self-center px-5" style="color: #336c83; font-size: 3rem;"></i>
+                            <div class="is-align-self-center">
+                                <h3 class="title is-4">Bacharelado em Engenharia Elétrica</h3>
+                                <p class="subtitle is-6">Universidade Nove de Julho - 2017</p>
+                            </div>
+                        </div>
+                        <p style="color: #64748b; margin-top: 1rem;">
+                            Formação sólida em Controle, Automação e Eletrônica, com ênfase em fundamentos computacionais e telecomunicações.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" id="contato">
+        <div class="container">
+            <div class="cta-section">
+                <h2 class="title is-2" style="color: white; margin-bottom: 1.5rem;">Quer saber mais sobre o meu perfil?</h2>
+                <p class="subtitle is-4" style="color: white; margin-bottom: 1.5rem;">Entre em contato comigo!</p>
+                <div class="columns is-centered" style="margin-top: 3rem;">
+                    <div class="column is-3">
+                        <div style="background: rgba(255,255,255,0.2); padding: 2rem; border-radius: 12px;">
+                            <i class="fa-brands fa-whatsapp" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3 style="font-size: 1.2rem; font-weight: 600;">WhatsApp</h3>
+                            <a href="https://wa.me/5511945692843">
+                                <button class="btn-secondary" style="margin-top: 1rem; background: white; color: #336c83; border: none;">Conversar</button>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="column is-3">
+                        <div style="background: rgba(255,255,255,0.2); padding: 2rem; border-radius: 12px;">
+                            <i class="fas fa-envelope" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3 style="font-size: 1.2rem; font-weight: 600;">Email</h3>
+                            <a href="mailto:sdeduardo.cro2@gmail.com">
+                                <button class="btn-secondary" style="margin-top: 1rem; background: white; color: #336c83; border: none;">Enviar</button>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="column is-3">
+                        <div style="background: rgba(255,255,255,0.2); padding: 2rem; border-radius: 12px;">
+                            <i class="fa-brands fa-linkedin-in" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3 style="font-size: 1.2rem; font-weight: 600;">LinkedIn</h3>
+                            <a href="https://www.linkedin.com/in/matheusedasilva/">
+                                <button class="btn-secondary" style="margin-top: 1rem; background: white; color: #336c83; border: none;">Conectar</button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="columns">
+                <div class="column is-12 has-text-centered">
+                    <p>&copy; 2026 Matheus Silva. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
